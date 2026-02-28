@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Parks 500m Analyse</title>
+
+  <!-- OpenLayers -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@10.3.1/ol.css">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Parks 500m Analyse</h1>
+      <div class="sub">GeoServer WMS + OpenLayers</div>
+    </div>
+
+    <div class="right">
+      <button id="btnZoomSalzburg" class="btn">Zoom to Salzburg</button>
+      <button id="btnFit" class="btn secondary">Fit Layers</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel">
+      <h2>Layer</h2>
+
+      <div class="layerRow">
+        <label class="check">
+          <input type="checkbox" id="toggleBuffer" checked>
+          <span>Buffer (500m)</span>
+        </label>
+        <div class="small">Opacity</div>
+        <input type="range" id="bufferOpacity" min="0" max="1" step="0.05" value="0.35" />
+      </div>
+
+      <div class="layerRow">
+        <label class="check">
+          <input type="checkbox" id="toggleParks" checked>
+          <span>Parks (im Buffer)</span>
+        </label>
+        <div class="small">Opacity</div>
+        <input type="range" id="parksOpacity" min="0" max="1" step="0.05" value="1" />
+      </div>
+
+      <hr />
+
+      <h2>Legende</h2>
+      <div class="legend">
+        <div class="legItem">
+          <span class="swatch buffer"></span>
+          <span>Buffer 500m</span>
+        </div>
+        <div class="legItem">
+          <span class="swatch parks"></span>
+          <span>Parks</span>
+        </div>
+        <p class="hint">
+          Tipp: Klick auf einen Park → Popup zeigt Attribute (GetFeatureInfo).
+        </p>
+      </div>
+
+      <hr />
+
+      <h2>Status</h2>
+      <div class="status" id="statusBox">Bereit.</div>
+
+      <div class="footnote">
+        Falls nichts im Popup kommt: Layer muss in GeoServer „Queryable“ sein (WMS).
+      </div>
+    </aside>
+
+    <section class="mapWrap">
+      <div id="map" class="map"></div>
+
+      <!-- Popup -->
+      <div id="popup" class="ol-popup">
+        <a href="#" id="popup-closer" class="ol-popup-closer"></a>
+        <div id="popup-content"></div>
+      </div>
+
+      <div class="coordsBar">
+        <span id="mouseCoords">Lon/Lat: -</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/ol@10.3.1/dist/ol.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>
